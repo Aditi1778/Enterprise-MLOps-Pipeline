@@ -20,8 +20,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # FIX: Context bug ko bypass karne ke liye wildcards ka use kiya hai.
 # Agar requirements.txt seedha nahi bhi milega, toh ye build ko crash nahi hone dega.
-COPY *requirements*.txt *requirements*.in* ./
-
+COPY requirements.txt ./
+COPY requirements.in* ./
 # Install dependencies in venv (CPU-only torch to keep image small)
 RUN python -m venv /opt/venv && \
     . /opt/venv/bin/activate && \
