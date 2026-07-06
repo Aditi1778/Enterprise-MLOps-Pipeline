@@ -1,0 +1,2743 @@
+/* Portfolio UX layer.
+   Scoped classes keep MkDocs Material defaults intact while improving the
+   pages that are meant to be reviewed quickly by recruiters and technical leads. */
+
+/* Unified design system — same tokens as home.css ("The pipeline that
+   survived"): ink #050816, cyan #22D3EE/#6EE7FF, amber #FBBF24, green
+   #34D399. The site runs a single dark scheme; both selectors carry the
+   same values so every legacy rule resolves to the new palette. */
+:root,
+[data-md-color-scheme="slate"] {
+  --portfolio-ink: #F8FAFC;
+  --portfolio-muted: #94A3B8;
+  --portfolio-line: rgba(148, 163, 184, 0.16);
+  --portfolio-soft: #0B1120;
+  --portfolio-panel: #0B1120;
+  --portfolio-teal: #22D3EE;
+  --portfolio-blue: #6EE7FF;
+  --portfolio-green: #34D399;
+  --portfolio-amber: #FBBF24;
+  --portfolio-rose: #FB7185;
+}
+
+/* Global scale: Material defaults to a 125% root font-size, which reads
+   oversized next to normal sites. 112.5% (18px rem) shrinks every
+   rem-based size ~10% organically; body copy is re-balanced below. */
+html { font-size: 112.5%; }
+.md-typeset { font-size: 0.88rem; }
+
+.md-grid {
+  max-width: 78rem;
+}
+
+/* Navigation lives in the top tabs on every page — the left sidebar
+   is gone on DESKTOP ONLY. Below Material's 76.25em breakpoint the
+   primary sidebar IS the mobile drawer (hamburger menu): hiding it
+   there leaves the overlay with no menu. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary { display: none; }
+}
+
+body:has(.portfolio-page) .md-main__inner.md-grid {
+  max-width: min(92rem, calc(100vw - 2rem));
+}
+
+body:has(.portfolio-page) .md-sidebar--secondary {
+  display: none;
+}
+/* primary hidden on desktop only — on mobile it is the drawer menu */
+@media screen and (min-width: 76.25em) {
+  body:has(.portfolio-page) .md-sidebar--primary {
+    display: none;
+  }
+}
+
+body:has(.portfolio-page) .md-content,
+body:has(.portfolio-page) .md-content__inner {
+  max-width: none;
+}
+
+body:has(.portfolio-page) .md-typeset h1,
+body:has(.portfolio-page) .md-typeset h2,
+body:has(.portfolio-page) .md-typeset h3 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.md-typeset .portfolio-page {
+  container-type: inline-size;
+  color: var(--portfolio-ink);
+  max-width: 100%;
+  width: min(100%, calc(100vw - 2rem));
+}
+
+.md-typeset .portfolio-hero {
+  border: 1px solid var(--portfolio-line);
+  border-left: 4px solid var(--portfolio-teal);
+  border-radius: 8px;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  margin: 0 0 1.35rem;
+  background: var(--portfolio-soft);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-hero {
+  background: var(--portfolio-soft);
+}
+
+.md-typeset .portfolio-hero h1 {
+  color: var(--portfolio-ink);
+  max-width: 64rem;
+  font-size: clamp(1.35rem, 1.9vw, 1.85rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+  margin: 0.35rem 0 0.7rem;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.md-typeset .portfolio-hero--home-intro {
+  padding: clamp(1.15rem, 2.4vw, 1.8rem);
+}
+
+.md-typeset .portfolio-hero--home-intro h1 {
+  max-width: 72rem;
+  font-size: clamp(1.45rem, 1.9vw, 1.9rem);
+  line-height: 1.12;
+}
+
+.md-typeset .portfolio-hero p {
+  max-width: 60rem;
+  color: var(--portfolio-muted);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.md-typeset .portfolio-hero .portfolio-hero-lead {
+  max-width: 78rem;
+  color: var(--portfolio-ink);
+  font-size: clamp(1.08rem, 1.65vw, 1.35rem);
+  font-weight: 720;
+  line-height: 1.35;
+}
+
+.md-typeset .portfolio-hero--home-intro p {
+  max-width: 74rem;
+}
+
+.md-typeset .portfolio-hero--profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+}
+
+.md-typeset .portfolio-hero-copy {
+  min-width: 0;
+}
+
+.md-typeset .portfolio-profile-frame {
+  justify-self: end;
+  width: clamp(15.5rem, 21.5vw, 20.5rem);
+  margin: 0;
+  align-self: start;
+}
+
+.md-typeset .portfolio-profile-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: 50% 38%;
+  box-shadow: 0 14px 34px rgba(23, 32, 51, 0.12);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-profile-frame img {
+  box-shadow: none;
+}
+
+/* Compact variant — smaller portrait for the merged technical home. */
+.md-typeset .portfolio-profile-frame--compact {
+  width: clamp(11rem, 14vw, 13.5rem);
+}
+
+/* ---------------------------------------------------------------------------
+   2026-06 technical refresh — engineering-forward accents.
+   Scoped additions only; the layout system above is untouched.
+--------------------------------------------------------------------------- */
+
+:root,
+[data-md-color-scheme="slate"] {
+  --portfolio-accent: #22D3EE;        /* electric cyan — matches home tokens */
+  --portfolio-accent-soft: rgba(34, 211, 238, 0.10);
+}
+
+/* Eyebrow labels read as terminal prompts. */
+.md-typeset .portfolio-eyebrow {
+  color: var(--portfolio-accent);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.md-typeset .portfolio-eyebrow::before {
+  content: "▸ ";
+}
+
+/* Stat strip: teal keyline + monospace figures = dashboard feel. */
+.md-typeset .portfolio-stat {
+  border-left: 3px solid var(--portfolio-accent);
+}
+
+.md-typeset .portfolio-stat strong {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Badges: tinted with the accent instead of neutral gray. */
+.md-typeset .portfolio-badge {
+  background: var(--portfolio-accent-soft);
+  border: 1px solid var(--portfolio-accent);
+  color: inherit;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+}
+
+/* Cards lift slightly on hover — affordance for clickable evidence. */
+.md-typeset .portfolio-card {
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.md-typeset .portfolio-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-card:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* System-map nodes get the numbered-pipeline treatment. */
+.md-typeset .portfolio-system-node small {
+  color: var(--portfolio-accent);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.md-typeset .portfolio-mini-profile {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.md-typeset .portfolio-mini-profile img {
+  width: 5.2rem;
+  height: 5.2rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.md-typeset .portfolio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--portfolio-teal);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-typeset .portfolio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.md-typeset .portfolio-actions--contact {
+  margin-top: 0.85rem;
+}
+
+.md-typeset .portfolio-actions--home {
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem 1.8rem;
+  max-width: 100%;
+}
+
+.md-typeset .portfolio-actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.md-typeset .portfolio-actions-group p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin: 0;
+}
+
+.md-typeset .portfolio-actions-group--priority {
+  margin-left: auto;
+}
+
+.md-typeset .portfolio-button {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.82rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  color: var(--portfolio-ink);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  background: var(--portfolio-panel);
+}
+
+.md-typeset .portfolio-button:visited {
+  color: var(--portfolio-ink);
+}
+
+.md-typeset .portfolio-button:hover {
+  border-color: var(--portfolio-teal);
+  color: var(--portfolio-teal);
+}
+
+.md-typeset .portfolio-button--primary {
+  border-color: transparent;
+  color: #ffffff;
+  background: var(--portfolio-teal);
+}
+
+.md-typeset .portfolio-button--primary:visited {
+  color: #ffffff;
+}
+
+.md-typeset .portfolio-button--primary:hover {
+  color: #ffffff;
+  background: #025f69;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-button--primary,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-button--primary:visited {
+  color: #07131f;
+  background: var(--portfolio-teal);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-button--primary:hover {
+  color: #07131f;
+  background: #8be8ee;
+}
+
+.md-typeset .portfolio-stat-strip,
+.md-typeset .portfolio-card-grid,
+.md-typeset .portfolio-status-grid,
+.md-typeset .portfolio-project-grid,
+.md-typeset .portfolio-system-map {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.15rem 0;
+}
+
+.md-typeset .portfolio-stat-strip {
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+}
+
+.md-typeset .portfolio-card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.md-typeset .portfolio-card-grid--compact {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.md-typeset .portfolio-status-grid {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.md-typeset .portfolio-project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.md-typeset .portfolio-system-map {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  counter-reset: portfolio-system;
+}
+
+.md-typeset .portfolio-card,
+.md-typeset .portfolio-stat,
+.md-typeset .portfolio-status-card,
+.md-typeset .portfolio-system-node,
+.md-typeset .portfolio-step,
+.md-typeset .portfolio-faq-item {
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  background: var(--portfolio-panel);
+  box-shadow: 0 12px 30px rgba(23, 32, 51, 0.06);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-card,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-stat,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-status-card,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-system-node,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-step,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-faq-item {
+  box-shadow: none;
+}
+
+.md-typeset .portfolio-card,
+.md-typeset .portfolio-status-card,
+.md-typeset .portfolio-system-node,
+.md-typeset .portfolio-faq-item {
+  padding: 1rem;
+}
+
+.md-typeset .portfolio-stat {
+  padding: 0.9rem;
+}
+
+.md-typeset .portfolio-stat small,
+.md-typeset .portfolio-card small,
+.md-typeset .portfolio-system-node small,
+.md-typeset .portfolio-status-card small {
+  display: block;
+  color: var(--portfolio-muted);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-typeset .portfolio-stat strong {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--portfolio-ink);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.1;
+}
+
+.md-typeset .portfolio-stat strong a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.md-typeset .portfolio-stat strong a:visited {
+  color: inherit;
+}
+
+.md-typeset .portfolio-stat strong a:hover {
+  color: var(--portfolio-teal);
+}
+
+.md-typeset .portfolio-stat span,
+.md-typeset .portfolio-card p,
+.md-typeset .portfolio-system-node p,
+.md-typeset .portfolio-status-card p,
+.md-typeset .portfolio-step p {
+  color: var(--portfolio-muted);
+}
+
+.md-typeset .portfolio-card h3,
+.md-typeset .portfolio-system-node h3,
+.md-typeset .portfolio-status-card h3,
+.md-typeset .portfolio-step h3 {
+  margin: 0.15rem 0 0.35rem;
+  color: var(--portfolio-ink);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+.md-typeset .portfolio-system-node {
+  position: relative;
+  overflow: hidden;
+}
+
+.md-typeset .portfolio-system-node::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--portfolio-teal);
+}
+
+.md-typeset .portfolio-status-card {
+  border-top: 4px solid var(--portfolio-blue);
+}
+
+.md-typeset .portfolio-status-card.is-active {
+  border-top-color: var(--portfolio-green);
+}
+
+.md-typeset .portfolio-status-card.is-paused {
+  border-top-color: var(--portfolio-amber);
+}
+
+.md-typeset .portfolio-status-card.is-inactive {
+  border-top-color: var(--portfolio-rose);
+}
+
+.md-typeset .portfolio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 760;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--portfolio-soft);
+}
+
+.md-typeset .portfolio-pill.is-active {
+  color: var(--portfolio-green);
+}
+
+.md-typeset .portfolio-pill.is-paused {
+  color: var(--portfolio-amber);
+}
+
+.md-typeset .portfolio-pill.is-inactive {
+  color: var(--portfolio-rose);
+}
+
+.md-typeset .portfolio-section-lead {
+  max-width: 48rem;
+  color: var(--portfolio-muted);
+  font-size: 1rem;
+}
+
+.md-typeset .portfolio-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.72fr);
+  gap: 1rem;
+  align-items: start;
+  margin: 1.2rem 0;
+}
+
+.md-typeset .portfolio-callout {
+  border-left: 4px solid var(--portfolio-teal);
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem 1rem;
+  background: var(--portfolio-soft);
+}
+
+.md-typeset .portfolio-feature-band {
+  border: 1px solid var(--portfolio-line);
+  border-left: 4px solid var(--portfolio-teal);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0 1.35rem;
+  background: var(--portfolio-soft);
+}
+
+.md-typeset .portfolio-feature-band .portfolio-card-grid {
+  margin: 0;
+}
+
+.md-typeset .portfolio-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.45rem 0 0.65rem;
+}
+
+.md-typeset .portfolio-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.55rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 999px;
+  color: var(--portfolio-ink);
+  font-size: 0.72rem;
+  font-weight: 760;
+  background: var(--portfolio-soft);
+}
+
+.md-typeset .portfolio-step {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.9rem;
+  margin: 0.75rem 0;
+}
+
+.md-typeset .portfolio-step-number {
+  display: inline-grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--portfolio-blue);
+  font-weight: 800;
+}
+
+.md-typeset .portfolio-faq-item {
+  margin: 0.75rem 0;
+}
+
+.md-typeset .portfolio-faq-item summary {
+  cursor: pointer;
+  color: var(--portfolio-ink);
+  font-weight: 760;
+}
+
+.md-typeset .portfolio-media {
+  overflow: hidden;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  background: var(--portfolio-panel);
+}
+
+.md-typeset .portfolio-media img,
+.md-typeset .portfolio-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.md-typeset .portfolio-media--project-hero {
+  max-width: 64rem;
+  margin: 1rem auto 1.4rem;
+}
+
+.md-typeset .portfolio-media--demo {
+  max-width: 1120px;
+  margin: 1.15rem auto;
+}
+
+.md-typeset .portfolio-media--demo p {
+  margin: 0;
+}
+
+.md-typeset .portfolio-media--demo video {
+  aspect-ratio: 16 / 9;
+  background: #0b1320;
+}
+
+.md-typeset .portfolio-evidence-image {
+  display: block;
+  width: 100%;
+  max-height: 14rem;
+  object-fit: contain;
+  margin: 0.7rem 0;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  background: var(--portfolio-soft);
+}
+
+.md-typeset .portfolio-before-after-chart {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.2rem 0;
+  padding: 1rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  background: var(--portfolio-panel);
+}
+
+.md-typeset .portfolio-bar-row {
+  display: grid;
+  grid-template-columns: minmax(11rem, 0.28fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.md-typeset .portfolio-bar-row > span {
+  color: var(--portfolio-muted);
+  font-size: 0.82rem;
+  font-weight: 720;
+}
+
+.md-typeset .portfolio-bar-track {
+  overflow: hidden;
+  min-height: 2rem;
+  border-radius: 8px;
+  background: var(--portfolio-soft);
+}
+
+.md-typeset .portfolio-bar {
+  min-width: max-content;
+  height: 2rem;
+  padding: 0.35rem 0.65rem;
+  color: #ffffff;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.md-typeset .portfolio-bar--danger {
+  background: var(--portfolio-rose);
+}
+
+.md-typeset .portfolio-bar--success {
+  background: var(--portfolio-green);
+}
+
+.md-typeset .portfolio-bar--neutral {
+  background: var(--portfolio-blue);
+}
+
+.md-typeset .portfolio-story-banner {
+  position: relative;
+  margin: 0 0 1.15rem;
+}
+
+.md-typeset .portfolio-banner-copy {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1rem, 3vw, 2.25rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(25rem, 31%);
+  margin: 0;
+  padding: 0.9rem 1rem;
+  color: rgba(244, 247, 251, 0.9);
+  font-size: clamp(0.76rem, 0.92vw, 0.92rem);
+  line-height: 1.5;
+  border: 1px solid rgba(232, 238, 247, 0.16);
+  border-radius: 8px;
+  background: rgba(8, 20, 38, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.md-typeset .portfolio-banner-copy strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  body:has(.portfolio-page) .md-main__inner.md-grid {
+    max-width: 100%;
+  }
+
+  /* ONE symmetric gutter, applied once on the content box; every child
+     is width:100% of it, so nothing computes its own 100vw width and
+     nothing can touch the right edge. */
+  body:has(.portfolio-page) .md-content,
+  body:has(.portfolio-page) .md-content__inner {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+    margin: 0;
+  }
+
+  .md-typeset .portfolio-page {
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  /* neutralize any child that still carries a viewport-width calc */
+  .md-typeset .portfolio-page > *,
+  .md-typeset .portfolio-page .portfolio-hero,
+  .md-typeset .portfolio-page .pf-contact-grid,
+  .md-typeset .portfolio-page .portfolio-availability,
+  .md-typeset .portfolio-page .portfolio-callout {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .md-typeset .portfolio-hero {
+    padding: 1.2rem 0;
+  }
+
+  .md-typeset .portfolio-hero--profile {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset .portfolio-hero h1 {
+    max-width: 100%;
+    font-size: clamp(1.25rem, 5.5vw, 1.55rem);
+    line-height: 1.12;
+    text-wrap: wrap;
+  }
+
+  .md-typeset .portfolio-hero p {
+    max-width: 34ch;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .md-typeset .portfolio-hero-copy {
+    min-width: 0;
+    max-width: 34ch;
+  }
+
+  .md-typeset .portfolio-profile-frame {
+    justify-self: start;
+    width: min(100%, 18rem);
+    max-width: 18rem;
+  }
+
+  .md-typeset .portfolio-split {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset .portfolio-actions,
+  .md-typeset .portfolio-actions-group {
+    max-width: 100%;
+  }
+
+  .md-typeset .portfolio-actions-group--priority {
+    margin-left: 0;
+  }
+
+  .md-typeset .portfolio-banner-copy {
+    position: static;
+    width: auto;
+    transform: none;
+    color: var(--portfolio-muted);
+    border: 0;
+    border-top: 1px solid var(--portfolio-line);
+    border-radius: 0;
+    background: var(--portfolio-panel);
+    backdrop-filter: none;
+  }
+
+  .md-typeset .portfolio-banner-copy strong {
+    color: var(--portfolio-ink);
+  }
+
+  .md-typeset .portfolio-step {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 58rem) {
+  .portfolio-hero--profile {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-hero-copy {
+    min-width: 0;
+  }
+
+  .portfolio-hero h1 {
+    max-width: 100%;
+  }
+
+  .portfolio-profile-frame {
+    max-width: 18rem;
+  }
+}
+
+/* =========================================================
+   Modern UX/UI layer (2026 refresh)
+   ---------------------------------------------------------
+   - Smooth global motion
+   - Pulse-dot for "available now"
+   - Hover lift on cards
+   - Gradient accent on primary buttons
+   - Quote card for recruiter-friendly positioning
+   - Availability block on contact page
+   - Accessible focus ring
+   - Subtle entry fade-in
+   ========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .md-typeset .portfolio-card,
+  .md-typeset .portfolio-stat,
+  .md-typeset .portfolio-status-card,
+  .md-typeset .portfolio-system-node,
+  .md-typeset .portfolio-step,
+  .md-typeset .portfolio-button,
+  .md-typeset .portfolio-pulse-dot {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Pulse dot for "available now" / live signals
+   ------------------------------------------------------- */
+.md-typeset .portfolio-pulse-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.15rem;
+  border-radius: 50%;
+  background: var(--portfolio-green);
+  box-shadow: 0 0 0 0 rgba(21, 115, 71, 0.55);
+  animation: portfolio-pulse 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-pulse-dot {
+  box-shadow: 0 0 0 0 rgba(123, 217, 157, 0.4);
+}
+
+@keyframes portfolio-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(21, 115, 71, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 0.5rem rgba(21, 115, 71, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 115, 71, 0);
+  }
+}
+
+/* Hover lift on cards (desktop only)
+   ------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .portfolio-card,
+  .md-typeset .portfolio-stat,
+  .md-typeset .portfolio-status-card,
+  .md-typeset .portfolio-system-node,
+  .md-typeset .portfolio-step,
+  .md-typeset .portfolio-faq-item {
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 220ms ease;
+    will-change: transform;
+  }
+
+  .md-typeset .portfolio-card:hover,
+  .md-typeset .portfolio-stat:hover,
+  .md-typeset .portfolio-status-card:hover,
+  .md-typeset .portfolio-system-node:hover,
+  .md-typeset .portfolio-step:hover,
+  .md-typeset .portfolio-faq-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px rgba(23, 32, 51, 0.12);
+    border-color: rgba(4, 116, 129, 0.32);
+  }
+
+  [data-md-color-scheme="slate"] .md-typeset .portfolio-card:hover,
+  [data-md-color-scheme="slate"] .md-typeset .portfolio-stat:hover,
+  [data-md-color-scheme="slate"] .md-typeset .portfolio-status-card:hover,
+  [data-md-color-scheme="slate"] .md-typeset .portfolio-system-node:hover,
+  [data-md-color-scheme="slate"] .md-typeset .portfolio-step:hover,
+  [data-md-color-scheme="slate"] .md-typeset .portfolio-faq-item:hover {
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+    border-color: rgba(103, 214, 221, 0.45);
+  }
+}
+
+/* Buttons: smoother transitions + subtle gradient on primary
+   ------------------------------------------------------- */
+.md-typeset .portfolio-button {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease, border-color 180ms ease, background 180ms ease,
+    color 180ms ease;
+}
+
+.md-typeset .portfolio-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(23, 32, 51, 0.1);
+}
+
+.md-typeset .portfolio-button--primary {
+  background: linear-gradient(135deg, #047481 0%, #035c66 100%);
+  box-shadow: 0 6px 18px rgba(4, 116, 129, 0.25);
+}
+
+.md-typeset .portfolio-button--primary:hover {
+  background: linear-gradient(135deg, #058a99 0%, #036870 100%);
+  box-shadow: 0 12px 26px rgba(4, 116, 129, 0.32);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-button--primary {
+  background: linear-gradient(135deg, #67d6dd 0%, #4cb6bd 100%);
+  box-shadow: 0 6px 18px rgba(103, 214, 221, 0.18);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-button--primary:hover {
+  background: linear-gradient(135deg, #8be8ee 0%, #67d6dd 100%);
+  box-shadow: 0 12px 26px rgba(103, 214, 221, 0.28);
+}
+
+/* Accessible focus ring (keyboard navigation)
+   ------------------------------------------------------- */
+.md-typeset .portfolio-button:focus-visible,
+.md-typeset .portfolio-card a:focus-visible,
+.md-typeset .portfolio-stat strong a:focus-visible {
+  outline: 2px solid var(--portfolio-teal);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Quote card — recruiter-friendly positioning callout
+   ------------------------------------------------------- */
+.md-typeset .portfolio-quote-card {
+  position: relative;
+  margin: 1rem 0 1.2rem;
+  padding: 1rem 1.1rem 0.85rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(4, 116, 129, 0.06) 0%,
+    rgba(49, 95, 159, 0.04) 100%
+  );
+  box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-quote-card {
+  background: linear-gradient(
+    135deg,
+    rgba(103, 214, 221, 0.08) 0%,
+    rgba(149, 185, 246, 0.05) 100%
+  );
+  box-shadow: none;
+}
+
+.md-typeset .portfolio-quote-card small {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--portfolio-teal);
+  font-size: 0.7rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-typeset .portfolio-quote-card blockquote {
+  margin: 0;
+  padding: 0 0 0 0.8rem;
+  border-left: 3px solid var(--portfolio-teal);
+  color: var(--portfolio-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-style: normal;
+  background: transparent;
+}
+
+.md-typeset .portfolio-quote-card blockquote p {
+  margin: 0;
+  color: inherit;
+}
+
+.md-typeset .portfolio-quote-card--inline {
+  margin: 0.8rem 0 1rem;
+}
+
+/* Availability block (contact page)
+   ------------------------------------------------------- */
+.md-typeset .portfolio-availability {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--portfolio-line);
+  border-left: 4px solid var(--portfolio-green);
+  border-radius: 10px;
+  background: var(--portfolio-soft);
+}
+
+.md-typeset .portfolio-availability-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: baseline;
+  line-height: 1.3;
+}
+
+.md-typeset .portfolio-availability-row > * {
+  margin: 0;
+}
+
+.md-typeset .portfolio-availability-row p {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: baseline;
+  margin: 0;
+}
+
+.md-typeset .portfolio-availability-label {
+  color: var(--portfolio-muted);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-typeset .portfolio-availability strong {
+  color: var(--portfolio-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .md-typeset .portfolio-availability-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .md-typeset .portfolio-availability-row p {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/* Eyebrow refinement to fit the pulse dot
+   ------------------------------------------------------- */
+.md-typeset .portfolio-eyebrow {
+  align-items: center;
+  line-height: 1;
+}
+
+/* Stat numbers: subtle gradient text on emphasis
+   ------------------------------------------------------- */
+.md-typeset .portfolio-stat strong {
+  background: linear-gradient(135deg, var(--portfolio-ink) 0%, var(--portfolio-teal) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-stat strong {
+  background: linear-gradient(135deg, var(--portfolio-ink) 0%, var(--portfolio-teal) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hero: subtle radial accent for more depth
+   ------------------------------------------------------- */
+.md-typeset .portfolio-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.md-typeset .portfolio-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 60%;
+  height: 180%;
+  background: radial-gradient(
+    closest-side,
+    rgba(4, 116, 129, 0.06) 0%,
+    rgba(4, 116, 129, 0) 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .portfolio-hero::before {
+  background: radial-gradient(
+    closest-side,
+    rgba(103, 214, 221, 0.08) 0%,
+    rgba(103, 214, 221, 0) 70%
+  );
+}
+
+.md-typeset .portfolio-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scroll reveals (driven by assets/javascripts/portfolio.js):
+   elements fade-rise as they enter the viewport, staggered per row.
+   Without JS or with reduced motion nothing is hidden.
+   ------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .js-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reading progress: a 2px cyan rule that fills as you read */
+.pf-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--portfolio-amber), var(--portfolio-teal));
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Ambient cursor glow (desktop, non-home pages; home has its own) */
+.pf-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.03), transparent 65%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.pf-glow.is-on { opacity: 1; }
+/* z-layering for the glow is DESKTOP ONLY: on mobile this stacking
+   context trapped the drawer below .md-overlay, making the open menu
+   visible but untappable. */
+@media screen and (min-width: 76.25em) {
+  body:has(.portfolio-page) .md-container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* =========================================================
+   Neural field — the universal ambient network background
+   (docs/assets/javascripts/neural-field.js). One fixed canvas
+   is appended to <body> on every page, incl. pages with neither
+   .portfolio-page nor .ml-home (ADRs, deployment guides). It sits
+   behind all Material chrome and is barely-there by design (see
+   the "ambient" preset — priority 4/5 in the motion hierarchy).
+   ========================================================= */
+.pf-neural-ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+@media screen and (min-width: 76.25em) {
+  .md-container { position: relative; z-index: 1; }
+}
+
+/* Editorial hero — richer, locally-scoped instance (data-neural-field="editorial")
+   sits behind the hero copy, contained within the hero's own border-radius. */
+.md-typeset .portfolio-hero {
+  position: relative;
+  overflow: hidden;
+}
+.md-typeset .portfolio-hero canvas[data-neural-field],
+.md-typeset .portfolio-hero canvas[data-neural-scene] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.md-typeset .portfolio-hero > :not(canvas) {
+  position: relative;
+  z-index: 1;
+}
+/* scene heroes need extra room for the 3D figure to breathe */
+.md-typeset .portfolio-hero:has(canvas[data-neural-scene]) {
+  min-height: clamp(15rem, 32vh, 22rem);
+}
+
+/* Signal divider — a thin animated dash line, the same flowing-dash
+   language as the home hero's pipeline SVG (@keyframes mlh-flow),
+   generalized here as a pure-CSS bottom rule so every editorial page
+   gets it without touching Markdown. */
+.md-typeset .portfolio-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 1;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--portfolio-teal) 0 10px,
+    transparent 10px 22px
+  );
+  opacity: 0.32;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset .portfolio-hero::after {
+    background-size: 44px 100%;
+    animation: pf-signal-flow 2.6s linear infinite;
+  }
+}
+@keyframes pf-signal-flow {
+  to { background-position: -44px 0; }
+}
+
+/* Mobile drawer: comfortable inset — items were hugging the screen edge */
+@media screen and (max-width: 76.1875em) {
+  .md-nav--primary .md-nav__title,
+  .md-nav--primary .md-nav__link {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
+/* =========================================================
+   Doc pages (DEPLOYMENT_EVIDENCE, ADRs, guides…) — full skin.
+   These pages have no .portfolio-page wrapper; they were still
+   wearing Material defaults next to the editorial tabs.
+   ========================================================= */
+
+/* Reading measure: centered column instead of edge-to-edge text */
+body:not(:has(.portfolio-page)):not(:has(.ml-home)) .md-content__inner {
+  max-width: 47rem;
+  margin-inline: auto;
+}
+
+/* Right ToC rail: mono index with a cyan position marker */
+.md-nav--secondary { border-left: 1px solid var(--portfolio-line); }
+.md-nav--secondary .md-nav__title {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--portfolio-teal);
+  background: transparent;
+  box-shadow: none;
+}
+.md-nav--secondary .md-nav__link {
+  font-size: 0.66rem;
+  color: var(--portfolio-muted);
+}
+.md-nav--secondary .md-nav__link:hover { color: var(--portfolio-ink); }
+.md-nav--secondary .md-nav__link--active,
+.md-nav--secondary .md-nav__link--active:hover {
+  color: var(--portfolio-teal);
+}
+
+/* Admonitions: keyline bands, not floating boxes */
+.md-typeset .admonition,
+.md-typeset details {
+  background: rgba(11, 17, 32, 0.55);
+  border: 0;
+  border-left: 2px solid var(--portfolio-teal);
+  border-radius: 0 4px 4px 0;
+  box-shadow: none;
+  font-size: 0.74rem;
+}
+.md-typeset .admonition-title,
+.md-typeset summary {
+  background: rgba(34, 211, 238, 0.06);
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 600;
+}
+.md-typeset .admonition.warning,
+.md-typeset .admonition.caution { border-left-color: var(--portfolio-amber); }
+.md-typeset .admonition.warning .admonition-title,
+.md-typeset .admonition.caution .admonition-title { background: rgba(251, 191, 36, 0.07); }
+.md-typeset .admonition.danger,
+.md-typeset .admonition.failure { border-left-color: var(--portfolio-rose); }
+.md-typeset .admonition.success,
+.md-typeset .admonition.check { border-left-color: var(--portfolio-green); }
+
+/* Quotes and rules follow the hairline language */
+.md-typeset blockquote {
+  border-left: 2px solid var(--portfolio-amber);
+  color: var(--portfolio-muted);
+}
+.md-typeset hr { border-bottom: 1px solid var(--portfolio-line); }
+
+/* Code blocks: surface tint + hairline frame */
+.md-typeset pre > code {
+  border: 1px solid var(--portfolio-line);
+  border-radius: 4px;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pf-glow { display: none; }
+}
+
+/* =========================================================
+   Layout centering + chrome aesthetics + about timeline + icons
+   ========================================================= */
+
+/* Banners were hugging the left edge after the sidebar removal:
+   the page column now centers itself with comfortable max width. */
+.md-typeset .portfolio-page {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* Header: ink glass, display-face title */
+.md-header {
+  background-color: rgba(3, 5, 16, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: none;
+}
+.md-header__topic .md-ellipsis,
+.md-header__title {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Tabs: sticky mono rail with a cyan active marker */
+.md-tabs {
+  background-color: rgba(5, 8, 22, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--portfolio-line);
+}
+.md-tabs__link {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.md-tabs__link:hover { opacity: 1; }
+.md-tabs__link--active {
+  color: var(--portfolio-teal);
+  border-bottom-color: var(--portfolio-teal);
+  opacity: 1;
+}
+
+/* Toolbox section (About) — capability cards, different from home capability grid */
+.pf-toolbox {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 2.4rem;
+}
+.pf-toolbox-card {
+  position: relative;
+  min-height: 250px;
+  padding: 1.25rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba(34, 211, 238, 0.075), transparent 42%),
+    var(--portfolio-panel);
+}
+.pf-toolbox-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--portfolio-teal);
+}
+.pf-toolbox-card--ops::before { background: var(--portfolio-green); }
+.pf-toolbox-card--cloud::before { background: var(--portfolio-amber); }
+.pf-toolbox-card--data::before { background: var(--portfolio-blue); }
+.pf-toolbox-card::after {
+  content: "";
+  position: absolute;
+  right: -44px;
+  top: -44px;
+  width: 140px;
+  height: 140px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.08);
+  pointer-events: none;
+}
+.pf-toolbox-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+.pf-toolbox-head small {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--portfolio-teal);
+}
+.pf-toolbox-head strong {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--portfolio-muted);
+  white-space: nowrap;
+}
+.md-typeset .pf-toolbox-card p {
+  font-size: 0.84rem;
+  color: var(--portfolio-muted);
+  margin: 0 0 1.05rem;
+  line-height: 1.55;
+}
+.pf-toolbox-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.15rem;
+}
+.pf-chip {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  padding: 0.36rem 0.7rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 999px;
+  color: var(--portfolio-ink);
+  background: rgba(148, 163, 184, 0.045);
+  white-space: nowrap;
+}
+.pf-chip--cloud {
+  border-color: rgba(34, 211, 238, 0.3);
+  color: var(--portfolio-teal);
+  background: rgba(34, 211, 238, 0.06);
+}
+@media (max-width: 720px) {
+  .pf-toolbox {
+    grid-template-columns: 1fr;
+  }
+  .pf-toolbox-card {
+    min-height: 0;
+  }
+}
+
+/* Vertical timeline (About) — same language as the old home route */
+.md-typeset .pf-timeline {
+  list-style: none;
+  margin: 1.8rem 0 3rem;
+  padding: 0;
+  position: relative;
+}
+.md-typeset .pf-timeline::before {
+  content: "";
+  position: absolute; left: 7px; top: 8px; bottom: 8px;
+  width: 1px; background: var(--portfolio-line);
+}
+.md-typeset .pf-timeline li {
+  position: relative;
+  display: grid; grid-template-columns: 96px minmax(0, 1fr);
+  gap: 1.6rem;
+  padding: 0 0 2.6rem 2.6rem;
+  margin: 0;
+}
+.md-typeset .pf-timeline li:last-child { padding-bottom: 0.4rem; }
+.pf-tl-dot {
+  position: absolute; left: 0; top: 7px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: #050816;
+  border: 2px solid var(--portfolio-muted);
+}
+.pf-tl-dot--amber { border-color: var(--portfolio-amber); box-shadow: 0 0 14px rgba(251, 191, 36, 0.35); }
+.pf-tl-dot--cyan { border-color: var(--portfolio-teal); box-shadow: 0 0 14px rgba(34, 211, 238, 0.35); }
+.pf-tl-dot--green { border-color: var(--portfolio-green); box-shadow: 0 0 14px rgba(52, 211, 153, 0.35); }
+.pf-tl-year {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.92rem; font-weight: 700;
+  color: var(--portfolio-ink); letter-spacing: 0.06em;
+  padding-top: 1px;
+}
+.md-typeset .pf-timeline h3 {
+  font-size: 1.02rem; font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+.md-typeset .pf-timeline p {
+  font-size: 0.86rem; margin: 0; max-width: 560px;
+  color: var(--portfolio-muted);
+}
+@media (max-width: 720px) {
+  .md-typeset .pf-timeline li { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+/* Inline architecture diagrams — same language as the home cases,
+   available on every page (markup-portable .mlh-d-* classes). */
+.md-typeset .mlh-diagram {
+  width: 100%; max-width: 580px; height: auto;
+  margin: 0.6rem 0 1.2rem; display: block;
+}
+.mlh-diagram .mlh-d-node rect,
+.md-typeset .mlh-d-node rect { fill: rgba(11, 17, 32, 0.9); stroke: var(--portfolio-line); stroke-width: 1; }
+.md-typeset .mlh-d-node text {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px; fill: var(--portfolio-muted); text-anchor: middle;
+}
+.md-typeset .mlh-d-accent rect { stroke: var(--portfolio-teal); }
+.md-typeset .mlh-d-accent text { fill: var(--portfolio-blue); }
+.md-typeset .mlh-d-edge { stroke: rgba(148, 163, 184, 0.4); stroke-width: 1.2; fill: none; }
+.md-typeset .mlh-d-note {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px; fill: var(--portfolio-muted); text-anchor: middle; opacity: 0.8;
+}
+
+/* Icon buttons: Material renders :fontawesome-*: as inline .twemoji SVGs */
+.md-typeset .portfolio-button .twemoji {
+  vertical-align: -0.28em;
+  margin-right: 0.4rem;
+  color: var(--portfolio-teal);
+}
+.md-typeset .portfolio-button--primary .twemoji { color: #04141A; }
+.md-typeset .portfolio-button:hover .twemoji { color: var(--portfolio-blue); }
+.md-typeset .portfolio-button--primary:hover .twemoji { color: #04141A; }
+
+/* Icon-only buttons — square, same height as text neighbours */
+.md-typeset .portfolio-button.portfolio-button--icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  justify-content: center;
+  font-size: 0;        /* hides the trailing space in the markdown link */
+  line-height: 1;
+}
+.md-typeset .portfolio-button.portfolio-button--icon .twemoji,
+.md-typeset .portfolio-button.portfolio-button--icon .twemoji svg {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: 0;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Mobile readability (About y compañía) — MUST stay at the
+   end of this file: it overrides component rules above.
+   The old 34ch caps squeezed hero text against the left edge.
+   ========================================================= */
+@media (max-width: 760px) {
+  .md-typeset .portfolio-hero p,
+  .md-typeset .portfolio-hero-copy {
+    max-width: 100%;
+  }
+  .md-typeset .pf-timeline li {
+    padding-left: 2.2rem;
+    gap: 0.2rem;
+  }
+  .md-typeset .pf-timeline p { max-width: 100%; }
+  /* doubled class beats the de-box layer regardless of file position */
+  .md-typeset .portfolio-stat.portfolio-stat {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--portfolio-line);
+    padding-top: 0.8rem;
+  }
+  .md-typeset .portfolio-stat.portfolio-stat:first-child { border-top: 0; padding-top: 0; }
+  /* force a single column: auto-fit could still resolve 2 columns on
+     some widths, and any per-row height mismatch between stats read as
+     one card "riding up" over the section above it (reported bug) */
+  .md-typeset .portfolio-stat-strip { grid-template-columns: 1fr !important; }
+}
+
+/* =========================================================
+   Banner removal — inner tabs open like the home hero: plain
+   editorial intro, no panel, no frame. The legacy slate rule
+   (higher specificity) was reviving the box; both are killed.
+   ========================================================= */
+.md-typeset .portfolio-hero,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  padding: 2.2rem 0 1.2rem;
+  margin: 0 0 1rem;
+}
+.md-typeset .portfolio-hero::before { display: none; }
+
+/* Tab rail: visible separation between items (multi-word names
+   were blending together) */
+.md-tabs__item { display: inline-flex; align-items: center; }
+.md-tabs__item:not(:first-child)::before {
+  content: "/";
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6rem;
+  color: rgba(148, 163, 184, 0.3);
+  margin-right: 0.9rem;
+}
+
+/* Doc pages (ADRs, deployment evidence) inherit the editorial skin:
+   ruled dark tables with mono headers instead of default doc tables. */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--portfolio-line);
+  border-radius: 4px;
+  font-size: 0.76rem;
+  background: transparent;
+}
+.md-typeset table:not([class]) th {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--portfolio-teal);
+  background: rgba(11, 17, 32, 0.85);
+}
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--portfolio-line);
+}
+
+/* Every section heading carries the terminal prompt — the same mark
+   the home kickers use, so all tabs speak one language. */
+.md-typeset h2::before {
+  content: "▸ ";
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.62em;
+  color: var(--portfolio-teal);
+  vertical-align: 0.18em;
+  margin-right: 0.15rem;
+}
+/* home sections already carry the prompt in their kickers */
+.md-typeset .ml-home h2::before { content: none; }
+
+/* About hero: lead paragraph + offset-framed portrait (home language) */
+.md-typeset .portfolio-hero--profile p:first-of-type {
+  font-size: 1rem;
+  color: var(--portfolio-ink);
+  line-height: 1.6;
+}
+.md-typeset .portfolio-profile-frame { position: relative; }
+.md-typeset .portfolio-profile-frame::after {
+  content: "";
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+/* Reveals slide in horizontally — ledger rows enter from the left,
+   echoing the home case scroller's motion axis. */
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset .portfolio-card.js-reveal,
+  .md-typeset .portfolio-status-card.js-reveal,
+  .md-typeset .portfolio-step.js-reveal,
+  .md-typeset .portfolio-faq-item.js-reveal,
+  .md-typeset .portfolio-stat.js-reveal,
+  .md-typeset .portfolio-system-node.js-reveal {
+    transform: translateX(-18px);
+  }
+  .md-typeset .portfolio-card.js-reveal.is-in,
+  .md-typeset .portfolio-status-card.js-reveal.is-in,
+  .md-typeset .portfolio-step.js-reveal.is-in,
+  .md-typeset .portfolio-faq-item.js-reveal.is-in,
+  .md-typeset .portfolio-stat.js-reveal.is-in,
+  .md-typeset .portfolio-system-node.js-reveal.is-in {
+    transform: none;
+  }
+}
+
+/* Project badges: subtle hover for engagement
+   ------------------------------------------------------- */
+.md-typeset .portfolio-badge {
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.md-typeset .portfolio-card:hover .portfolio-badge {
+  border-color: var(--portfolio-teal);
+  color: var(--portfolio-teal);
+}
+
+/* Improved blockquote inside callouts (readability)
+   ------------------------------------------------------- */
+.md-typeset .portfolio-callout blockquote {
+  margin: 0.4rem 0 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--portfolio-teal);
+  font-style: normal;
+}
+
+/* =========================================================
+   2026-06 design-system unification — inner pages match home
+   ("The pipeline that survived"). This layer is loaded last
+   and overrides the legacy teal/light skin above.
+   ========================================================= */
+
+/* Material chrome: ink canvas, cyan links, surface code blocks */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #050816;
+  --md-default-fg-color: rgba(248, 250, 252, 0.95);
+  --md-default-fg-color--light: rgba(248, 250, 252, 0.62);
+  --md-default-fg-color--lighter: rgba(248, 250, 252, 0.36);
+  --md-default-fg-color--lightest: rgba(248, 250, 252, 0.12);
+  --md-typeset-color: #CBD5E1;
+  --md-typeset-a-color: #6EE7FF;
+  --md-accent-fg-color: #22D3EE;
+  --md-code-bg-color: #0B1120;
+  --md-code-fg-color: #CBD5E1;
+  --md-footer-bg-color: #030510;
+  --md-footer-bg-color--dark: #02040C;
+}
+
+/* Display typography site-wide */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Heroes become editorial: no box, hairline only */
+.md-typeset .portfolio-hero {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--portfolio-line);
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+/* The radial glow painted a hard-edged rectangle next to the sidebar —
+   atmosphere now comes from the site-wide cursor glow instead. */
+.md-typeset .portfolio-hero::before { display: none; }
+.md-typeset .portfolio-hero { overflow: visible; }
+
+/* De-box: every panel becomes an editorial ledger entry — hairline rule,
+   no background, no radius, no shadow. Grids keep their columns, so
+   sections read as ruled ledgers instead of walls of cards. */
+.md-typeset .portfolio-card,
+.md-typeset .portfolio-status-card,
+.md-typeset .portfolio-step,
+.md-typeset .portfolio-faq-item {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--portfolio-line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.3rem 0 0;
+}
+.md-typeset .portfolio-stat,
+.md-typeset .portfolio-system-node {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--portfolio-line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.25rem 1rem 0.25rem 1.3rem;
+}
+.md-typeset .portfolio-system-node::before { display: none; }
+.md-typeset .portfolio-stat-strip {
+  gap: 0;
+  row-gap: 2rem;
+  margin: 2rem 0 2.8rem;
+}
+.md-typeset .portfolio-card-grid,
+.md-typeset .portfolio-project-grid,
+.md-typeset .portfolio-status-grid {
+  gap: 2.6rem 3rem;
+  margin: 1.8rem 0 3rem;
+}
+.md-typeset .portfolio-system-map {
+  gap: 2.4rem 2.4rem;
+  margin: 1.8rem 0 3rem;
+}
+
+/* Status semantics live in the hairline itself */
+.md-typeset .portfolio-status-card { border-top-width: 2px; border-top-color: var(--portfolio-blue); }
+.md-typeset .portfolio-status-card.is-active { border-top-color: var(--portfolio-green); }
+.md-typeset .portfolio-status-card.is-paused { border-top-color: var(--portfolio-amber); }
+.md-typeset .portfolio-status-card.is-inactive { border-top-color: var(--portfolio-rose); }
+
+/* Entry labels: mono cyan, like the home case tags */
+.md-typeset .portfolio-card small,
+.md-typeset .portfolio-stat small,
+.md-typeset .portfolio-status-card small,
+.md-typeset .portfolio-system-node small {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: var(--portfolio-teal);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.4rem;
+}
+.md-typeset .portfolio-card h3,
+.md-typeset .portfolio-status-card h3,
+.md-typeset .portfolio-system-node h3 {
+  font-size: 1rem;
+}
+
+/* Callouts and quotes: keylines, not boxes */
+.md-typeset .portfolio-callout {
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--portfolio-teal);
+  border-radius: 0;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+}
+.md-typeset .portfolio-quote-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 1.2rem 0 1.4rem;
+}
+.md-typeset .portfolio-quote-card small {
+  color: var(--portfolio-amber);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.2em;
+}
+.md-typeset .portfolio-quote-card blockquote {
+  border-left: 2px solid var(--portfolio-amber);
+  color: var(--portfolio-ink);
+}
+.md-typeset .portfolio-feature-band {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.md-typeset .portfolio-availability {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--portfolio-line);
+  border-radius: 0;
+  padding: 1rem 0 0;
+  gap: 0.45rem;
+}
+.md-typeset .portfolio-availability-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+}
+
+/* Media keeps a frame (images need edges); charts become ruled rows */
+.md-typeset .portfolio-media {
+  background: #0B1120;
+  border-color: var(--portfolio-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.md-typeset .portfolio-evidence-image {
+  background: #0B1120;
+  border-radius: 4px;
+}
+.md-typeset .portfolio-before-after-chart {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--portfolio-line);
+  border-radius: 0;
+  padding: 1.3rem 0 0;
+}
+.md-typeset .portfolio-bar-track {
+  background: rgba(11, 17, 32, 0.8);
+  border: 1px solid var(--portfolio-line);
+  border-radius: 3px;
+}
+.md-typeset .portfolio-bar {
+  color: #04141A;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+}
+
+/* Hover: the rule brightens — ink moves, boxes don't */
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .portfolio-card:hover,
+  .md-typeset .portfolio-status-card:hover,
+  .md-typeset .portfolio-step:hover,
+  .md-typeset .portfolio-faq-item:hover {
+    transform: none;
+    box-shadow: none;
+    border-top-color: rgba(34, 211, 238, 0.55);
+  }
+  .md-typeset .portfolio-stat:hover,
+  .md-typeset .portfolio-system-node:hover {
+    transform: none;
+    box-shadow: none;
+    border-left-color: rgba(34, 211, 238, 0.55);
+  }
+}
+
+/* Editorial rhythm: bigger type, more air, narrower section leads */
+.md-typeset .portfolio-page {
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+.md-typeset .portfolio-page h2 {
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 600;
+  margin: 3rem 0 1.1rem;
+}
+.md-typeset .portfolio-section-lead { max-width: 44rem; }
+
+/* The plain markdown H1 above each tab's hero becomes a mono page label
+   (every .portfolio-page tab carries its real headline inside the hero). */
+.md-content__inner:has(.portfolio-page) > h1:first-child {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--portfolio-muted);
+  margin: 0.6rem 0 0;
+}
+.md-content__inner:has(.portfolio-page) > h1:first-child::before {
+  content: "▸ ";
+  color: var(--portfolio-teal);
+}
+.md-content__inner:has(.portfolio-page) > h1:first-child .headerlink { display: none; }
+
+/* Eyebrows: mono cyan terminal prompts (one rule to settle the cascade) */
+.md-typeset .portfolio-eyebrow {
+  color: var(--portfolio-accent);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+/* Buttons match the home .mlh-btn language: mono, flat, 4px radius */
+.md-typeset .portfolio-button {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--portfolio-ink);
+}
+.md-typeset .portfolio-button:hover {
+  transform: none;
+  border-color: rgba(34, 211, 238, 0.5);
+  color: var(--portfolio-blue);
+  background: rgba(34, 211, 238, 0.06);
+  box-shadow: none;
+}
+.md-typeset .portfolio-button--primary,
+.md-typeset .portfolio-button--primary:visited,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-button--primary,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-button--primary:visited {
+  background: var(--portfolio-teal);
+  border-color: var(--portfolio-teal);
+  color: #04141A;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.22);
+}
+.md-typeset .portfolio-button--primary:hover,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-button--primary:hover {
+  background: var(--portfolio-blue);
+  border-color: var(--portfolio-blue);
+  color: #04141A;
+  box-shadow: 0 0 28px rgba(110, 231, 255, 0.3);
+}
+
+/* Badges: quiet mono chips — they label, they don't shout */
+.md-typeset .portfolio-badge {
+  border-radius: 3px;
+  background: transparent;
+  border-color: var(--portfolio-line);
+  color: var(--portfolio-muted);
+  font-weight: 500;
+}
+.md-typeset .portfolio-card:hover .portfolio-badge {
+  border-color: rgba(34, 211, 238, 0.45);
+  color: var(--portfolio-blue);
+}
+
+/* Stats: solid display numerals (kill the gradient-text effect) */
+.md-typeset .portfolio-stat strong,
+[data-md-color-scheme="slate"] .md-typeset .portfolio-stat strong {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: initial;
+  color: var(--portfolio-ink);
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+}
+
+/* Step numbers: outlined mono digits (steps are real sequences) */
+.md-typeset .portfolio-step-number {
+  background: transparent;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 3px;
+  color: var(--portfolio-teal);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 600;
+}
+
+/* Pills: mono status labels, no capsule fill */
+.md-typeset .portfolio-pill {
+  background: transparent;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 3px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+
+/* Portrait frame: match home treatment */
+.md-typeset .portfolio-profile-frame img {
+  border-radius: 4px;
+  filter: saturate(0.92);
+}
+.md-typeset .portfolio-mini-profile img { border-radius: 4px; }
+
+/* =========================================================
+   2026-07 visual-impact pass (Nexaverse-inspired, same tokens)
+   — aurora background, gradient display titles, glass hover on
+   cards, sheen sweep on buttons, Contact "Get in touch" layout.
+   ========================================================= */
+
+/* aurora blobs — two slow light fields behind every portfolio page
+   (element injected by portfolio.js, sibling of .pf-glow) */
+.pf-aurora {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.pf-aurora::before,
+.pf-aurora::after {
+  content: "";
+  position: absolute;
+  width: 58vw;
+  height: 58vw;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.pf-aurora::before {
+  left: -16vw; top: -20vw;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.10), transparent 62%);
+  animation: pf-aurora-a 28s ease-in-out infinite alternate;
+}
+.pf-aurora::after {
+  right: -18vw; bottom: -22vw;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.10), transparent 62%);
+  animation: pf-aurora-b 36s ease-in-out infinite alternate;
+}
+@keyframes pf-aurora-a { to { transform: translate(8vw, 6vh) scale(1.16); } }
+@keyframes pf-aurora-b { to { transform: translate(-7vw, -8vh) scale(1.2); } }
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .pf-aurora::before, .pf-aurora::after { animation: none; }
+}
+
+/* gradient display titles — hero h1 gets the white→cyan sweep */
+.md-typeset .portfolio-hero h1 {
+  background: linear-gradient(92deg, var(--portfolio-ink) 48%, var(--portfolio-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--portfolio-ink);
+  width: fit-content;
+}
+
+/* glass hover on de-boxed cards: the hairline ledger look stays at
+   rest; on hover the card gains a frosted panel + cyan keyline */
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .portfolio-card,
+  .md-typeset .portfolio-status-card,
+  .md-typeset .portfolio-step,
+  .md-typeset .portfolio-faq-item {
+    border-radius: 0 0 8px 8px;
+    /* inset gutter for the glass panel: padding + equal negative margin
+       keeps the text exactly on the grid at rest, but the hover panel
+       extends past the text instead of hugging its edge */
+    padding: 1.3rem 1.15rem 1.25rem !important;
+    margin-inline: -1.15rem;
+    transition: background 220ms ease, border-color 220ms ease,
+                transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 220ms ease;
+  }
+  .md-typeset .portfolio-card:hover,
+  .md-typeset .portfolio-status-card:hover,
+  .md-typeset .portfolio-step:hover,
+  .md-typeset .portfolio-faq-item:hover {
+    background: rgba(11, 17, 32, 0.66) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top-color: rgba(34, 211, 238, 0.55) !important;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4) !important;
+  }
+}
+
+/* sheen sweep on portfolio buttons */
+.md-typeset .portfolio-button {
+  position: relative;
+  overflow: hidden;
+}
+.md-typeset .portfolio-button::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(110, 231, 255, 0.22), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.md-typeset .portfolio-button:hover::after { left: 125%; }
+
+/* ---- Contact — "Get in touch" concept ---- */
+.md-typeset .pf-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.4rem 3rem;
+  margin: 2rem 0 3rem;
+  /* both columns share one top edge and one height: the channel cards
+     distribute in parallel with the composer fields */
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  .md-typeset .pf-contact-grid { grid-template-columns: 1fr; }
+}
+
+/* message composer: styled fields that assemble a mailto: draft —
+   static site, zero backend, the visitor's own mail client sends */
+.md-typeset .pf-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  height: 100%;
+}
+/* the message box absorbs any height difference, so form and channel
+   cards start AND end on the same lines */
+.md-typeset .pf-contact-form textarea { flex: 1 1 auto; }
+.md-typeset .pf-contact-grid > * { margin-top: 0 !important; }
+.md-typeset .pf-contact-form input,
+.md-typeset .pf-contact-form textarea {
+  width: 100%;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.86rem;
+  color: var(--portfolio-ink);
+  background: rgba(11, 17, 32, 0.6);
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.md-typeset .pf-contact-form textarea { min-height: 12rem; resize: vertical; }
+.md-typeset .pf-contact-form input::placeholder,
+.md-typeset .pf-contact-form textarea::placeholder { color: var(--portfolio-muted); opacity: 0.75; }
+.md-typeset .pf-contact-form input:focus,
+.md-typeset .pf-contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 0 24px rgba(34, 211, 238, 0.08);
+  background: rgba(11, 17, 32, 0.85);
+}
+.md-typeset .pf-contact-form .pf-contact-note {
+  font-size: 0.72rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  color: var(--portfolio-muted);
+  margin: 0;
+}
+
+/* channel cards: icon in a glowing ring + label + value */
+.md-typeset .pf-contact-cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  height: 100%;
+  margin: 0;
+}
+.md-typeset .pf-contact-cards > .pf-contact-card:first-child { margin-top: 0; }
+.md-typeset .pf-contact-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 10px;
+  background: rgba(11, 17, 32, 0.55);
+  padding: 1rem 1.15rem;
+  text-decoration: none;
+  color: var(--portfolio-ink);
+  transition: border-color 0.25s ease, background 0.25s ease,
+              transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+/* same sheen sweep as every other button on the site */
+.md-typeset .pf-contact-card::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(110, 231, 255, 0.16), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.md-typeset .pf-contact-card:hover::after { left: 125%; }
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .pf-contact-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 238, 0.55);
+    background: rgba(11, 17, 32, 0.8);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(34, 211, 238, 0.07);
+  }
+}
+.md-typeset .pf-contact-card .pf-cc-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  color: var(--portfolio-teal);
+  background: rgba(34, 211, 238, 0.09);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.12);
+}
+.md-typeset .pf-contact-card .pf-cc-icon svg { width: 1.1rem; height: 1.1rem; }
+.md-typeset .pf-contact-card small {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--portfolio-muted);
+  margin-bottom: 0.15rem;
+}
+.md-typeset .pf-contact-card b {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--portfolio-ink);
+  word-break: break-word;
+}
+
+/* centered contact hero variant */
+.md-typeset .portfolio-hero--center { text-align: center; }
+.md-typeset .portfolio-hero--center h1 { margin-inline: auto; }
+.md-typeset .portfolio-hero--center p { margin-inline: auto; }
+.md-typeset .portfolio-hero--center .portfolio-actions { justify-content: center; }
+
+/* =========================================================
+   2026-07 review round 2 — scene canvas full-page mode,
+   unified cursor glow, breathing room + contrast audit.
+   ========================================================= */
+
+/* scene canvas promoted by neural-scene.js: fixed behind the whole
+   page so the figure travels and dissolves as the visitor reads.
+   Wins over the absolute in-hero positioning defined above. */
+.md-typeset .portfolio-hero canvas[data-neural-scene].pf-scene-page {
+  position: fixed;
+  inset: 0;
+  /* 100lvh (large viewport) — immune to the mobile URL bar collapsing
+     and expanding, which was resizing + visually snapping the figure */
+  height: 100lvh;
+  width: 100vw;
+  /* below ALL page content — images, gifs and panels included — while
+     staying above the page background (negative z inside .md-container's
+     stacking context) */
+  z-index: -1;
+}
+/* hero must not clip the now-fixed canvas */
+.md-typeset .portfolio-hero:has(canvas[data-neural-scene]) {
+  overflow: visible;
+  min-height: clamp(13rem, 26vh, 18rem);
+}
+
+/* cursor glow — same dual-layer, same soft intensity as home so the
+   light feels like ONE system across every tab */
+.pf-glow {
+  width: 0;
+  height: 0;
+  background: none;
+}
+.pf-glow::before,
+.pf-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.pf-glow::before {
+  width: 980px; height: 980px;
+  background: radial-gradient(circle, rgba(167,139,250,0.03), rgba(167,139,250,0.01) 42%, transparent 68%);
+  animation: pf-glow-breathe 7s ease-in-out infinite;
+}
+.pf-glow::after {
+  width: 460px; height: 460px;
+  background: radial-gradient(circle, rgba(34,211,238,0.04), rgba(34,211,238,0.012) 45%, transparent 70%);
+  animation: pf-glow-breathe 4.6s ease-in-out infinite reverse;
+}
+@keyframes pf-glow-breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -52%) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-glow::before, .pf-glow::after { animation: none; }
+}
+
+/* breathing room: availability ledger + callout — tuned after two
+   review rounds (was cramped, then a touch too airy) */
+.md-typeset .portfolio-availability { margin: 1.3rem 0 2.2rem; }
+.md-typeset .portfolio-availability-row {
+  padding: 0.35rem 0;
+  gap: 1.2rem;
+}
+.md-typeset .portfolio-availability-row strong { line-height: 1.45; }
+.md-typeset .portfolio-callout {
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+  line-height: 1.58;
+}
+.md-typeset .portfolio-callout strong { display: block; margin-bottom: 0.35rem; }
+
+/* contrast audit: body copy sat too close to the background now that
+   figures animate behind it — lift secondary text one step and give
+   hero copy a soft ink halo so it stays legible over the canvas */
+[data-md-color-scheme="slate"] {
+  --portfolio-muted: #A3B2C7;
+}
+.md-typeset .portfolio-hero p {
+  color: #C4CFDE;
+}
+.md-typeset .portfolio-hero > :not(canvas) {
+  text-shadow: 0 1px 14px rgba(5, 8, 22, 0.85), 0 0 34px rgba(5, 8, 22, 0.6);
+}
+
+/* type rhythm: section headings breathe before their content */
+.md-typeset .portfolio-page h2 {
+  margin-top: 2.6rem;
+  margin-bottom: 1.1rem;
+  letter-spacing: -0.015em;
+}
+
+/* audit: hero h1 carries more display presence (was timid for a
+   landing element), leads hold a readable measure, eyebrows get
+   consistent tracking + separation from the headline */
+.md-typeset .portfolio-hero h1 {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  line-height: 1.1;
+}
+.md-typeset .portfolio-section-lead { max-width: 62ch; }
+.md-typeset .portfolio-hero p { max-width: 68ch; }
+.md-typeset .portfolio-hero--center p { max-width: 62ch; }
+.md-typeset .portfolio-eyebrow {
+  letter-spacing: 0.2em;
+  margin-bottom: 0.9rem;
+  display: inline-block;
+}
+
+/* nav bar: deeper glass, hairline glow, animated active-tab underline */
+.md-header {
+  background-color: rgba(3, 5, 16, 0.72);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+.md-tabs {
+  background-color: rgba(5, 8, 22, 0.6);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.14);
+}
+.md-tabs__link {
+  position: relative;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.md-tabs__link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -0.55rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--portfolio-teal), var(--portfolio-blue));
+  transition: right 0.3s ease;
+}
+.md-tabs__link:hover { opacity: 1; color: var(--portfolio-blue); }
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1;
+  color: var(--portfolio-blue);
+}
+.md-tabs__item--active .md-tabs__link::after,
+.md-tabs__link:hover::after { right: 0; }
+
+/* mobile drawer: match the site's glass ink instead of stock white-on-dark */
+.md-nav--primary,
+.md-nav--primary .md-nav__title {
+  background-color: #070B18;
+}
+.md-nav--primary .md-nav__title { color: var(--portfolio-blue); }
+.md-nav--primary .md-nav__item { border-color: rgba(148, 163, 184, 0.1); }
+.md-nav--primary .md-nav__link {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.md-nav--primary .md-nav__link:hover { color: var(--portfolio-blue); }
+
+/* cross-document View Transitions: tab changes cross-fade instead of
+   flashing white. Progressive enhancement — Chrome 126+; other
+   browsers simply navigate as before. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: ease-in;
+}
+::view-transition-new(root) {
+  animation-duration: 0.34s;
+  animation-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
+
+/* =========================================================
+   2026-07 review round 3 — responsive contact form, stat
+   alignment, animated timeline, livelier nav, scrollbar.
+   ========================================================= */
+
+/* kill stray horizontal scroll on every page: decorative full-bleed
+   layers (aurora, canvases, 100vw hero) must never widen the body */
+html, body { overflow-x: clip; }
+
+/* contact: fields and buttons must track the viewport exactly */
+.md-typeset .pf-contact-form input,
+.md-typeset .pf-contact-form textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .md-typeset .pf-contact-grid { gap: 1.6rem; }
+  .md-typeset .pf-contact-form .portfolio-button {
+    width: 100%;
+    justify-content: center;
+  }
+  .md-typeset .pf-contact-card { padding: 0.85rem 0.95rem; }
+  .md-typeset .pf-contact-card b { font-size: 0.82rem; }
+}
+
+/* stat strips: label rows get one shared height so values align even
+   when a neighbor's label wraps to two lines on tablet widths */
+.md-typeset .portfolio-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.md-typeset .portfolio-stat small {
+  display: flex;
+  align-items: flex-end;
+  min-height: 2.7em;
+  line-height: 1.3;
+}
+
+/* "The Route" timeline: each entry draws its own segment of the spine
+   as it reveals, the dot rings out once, the year slides in — driven
+   by the same .is-in reveal class portfolio.js already applies */
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset .pf-timeline::before { background: transparent; } /* spine now per-item */
+  .md-typeset .pf-timeline li::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(34, 211, 238, 0.4), var(--portfolio-line));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  }
+  .md-typeset .pf-timeline li:last-child::before { display: none; }
+  .md-typeset .pf-timeline li.is-in::before { transform: scaleY(1); }
+  .pf-timeline li .pf-tl-dot { transform: scale(0.4); opacity: 0; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease; }
+  .pf-timeline li.is-in .pf-tl-dot { transform: scale(1); opacity: 1; }
+  .pf-timeline li.is-in .pf-tl-dot::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    animation: pf-tl-ring 1.1s ease-out 0.3s 1 both;
+  }
+  @keyframes pf-tl-ring {
+    from { transform: scale(1); opacity: 0.7; }
+    to { transform: scale(2.6); opacity: 0; }
+  }
+  .pf-timeline li .pf-tl-year { opacity: 0; transform: translateX(-8px); transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s; }
+  .pf-timeline li.is-in .pf-tl-year { opacity: 1; transform: none; }
+}
+
+/* nav: hairline scanning shimmer under the tab bar + livelier controls */
+.md-tabs { position: relative; }
+.md-tabs::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.55), transparent);
+  background-size: 220px 100%;
+  background-repeat: no-repeat;
+  animation: pf-tabs-scan 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pf-tabs-scan {
+  0%, 100% { background-position: -220px 0; }
+  50% { background-position: calc(100% + 220px) 0; }
+}
+@media (prefers-reduced-motion: reduce) { .md-tabs::after { animation: none; opacity: 0; } }
+.md-header__button.md-icon {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+.md-header__button.md-icon:hover {
+  transform: scale(1.15) rotate(6deg);
+  color: var(--portfolio-blue);
+}
+/* drawer: slide-reveal items with a left accent on hover */
+.md-nav--primary .md-nav__link { transition: color 0.2s ease, padding-left 0.25s ease; }
+.md-nav--primary .md-nav__link:hover { padding-left: 1.6rem; }
+
+/* action rows: markdown wraps the buttons in a <p>, which turned the
+   flex container into "one big flex item" — buttons then crowded with
+   no vertical gap and wrapped at arbitrary points. Dissolving the <p>
+   makes each button a real flex item with true gaps. */
+.md-typeset .portfolio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.7rem;
+  align-items: center;
+}
+.md-typeset .portfolio-actions > p { display: contents; }
+.md-typeset .portfolio-actions .portfolio-button {
+  margin: 0;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  /* phones: a too-long label may wrap inside its own button rather
+     than overflow the viewport */
+  .md-typeset .portfolio-actions .portfolio-button { white-space: normal; }
+}
+
+/* marquee prev/next: translucent glass arrows, shared by home + about */
+.pf-marquee-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(11, 17, 32, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #A3B2C7;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.pf-marquee-nav:hover {
+  color: #6EE7FF;
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(11, 17, 32, 0.75);
+  transform: translateY(-50%) scale(1.08);
+}
+.pf-marquee-nav svg { width: 1rem; height: 1rem; display: block; }
+.pf-marquee-nav--prev { left: 0.6rem; }
+.pf-marquee-nav--next { right: 0.6rem; }
+
+/* responsive right-edge guard: nothing may exceed its container, and
+   grids must be allowed to shrink below their content min-width */
+.md-typeset .portfolio-page img,
+.md-typeset .portfolio-page svg,
+.md-typeset .portfolio-page video { max-width: 100%; height: auto; }
+.md-typeset .portfolio-split > *,
+.md-typeset .pf-contact-grid > *,
+.md-typeset .portfolio-card-grid > *,
+.md-typeset .portfolio-stat-strip > * { min-width: 0; }
+.md-typeset .portfolio-availability-row { grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .md-typeset .portfolio-availability-row { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+
+/* generic infinite marquee (site.js pfMarquee) — About toolbox et al. */
+.pf-marquee-clip {
+  overflow: hidden;
+  margin: 1.6rem 0 2.4rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.md-typeset .pf-marquee-track {
+  display: flex !important;
+  gap: 1.2rem;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  will-change: transform;
+}
+.md-typeset .pf-marquee-track:active { cursor: grabbing; }
+.md-typeset .pf-marquee-track > * {
+  flex: 0 0 auto;
+  width: clamp(280px, 30vw, 400px);
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .md-typeset .pf-marquee-track > * { width: 78vw; }
+  .pf-marquee-clip {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+/* de-boxed 2026-refresh cards (hairline-top only) need a self-contained
+   panel once they float individually in a marquee row */
+.md-typeset .pf-marquee-track > .portfolio-card {
+  border: 1px solid var(--portfolio-line) !important;
+  border-radius: 8px !important;
+  background: rgba(11, 17, 32, 0.5) !important;
+  padding: 1.2rem 1.3rem !important;
+}
+
+/* headerlink "¶": Material was leaving it visible on many headings
+   (reveal/transition interplay) — force strict hover/focus-only */
+.md-typeset .headerlink {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.2s ease;
+}
+.md-typeset h1:hover > .headerlink,
+.md-typeset h2:hover > .headerlink,
+.md-typeset h3:hover > .headerlink,
+.md-typeset h4:hover > .headerlink,
+.md-typeset h5:hover > .headerlink,
+.md-typeset h6:hover > .headerlink,
+.md-typeset .headerlink:focus-visible {
+  opacity: 0.7 !important;
+  visibility: visible !important;
+}
+
+/* scrollbar: match the instrument-panel language (WebKit + Firefox) */
+html { scrollbar-color: rgba(34, 211, 238, 0.35) #070B18; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #070B18; }
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 5px;
+  border: 2px solid #070B18;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.5); }

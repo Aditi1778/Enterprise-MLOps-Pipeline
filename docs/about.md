@@ -1,0 +1,259 @@
+# About Me
+
+<div class="portfolio-page" markdown="1">
+
+<div class="portfolio-hero portfolio-hero--profile" markdown="1">
+<canvas data-neural-scene="globe" aria-hidden="true"></canvas>
+<div class="portfolio-hero-copy" markdown="1">
+<span class="portfolio-eyebrow">The person behind the systems</span>
+
+# From operations to production ML
+
+I'm **Duque Ortega Mutis**, based in Mexico City, and I am making my first
+formal career move into ML/MLOps.
+
+My previous career was not technical by title, but it was technical in practice:
+I spent 14 years coordinating people, budgets, vendors, customer pressure,
+deadlines and process failures. That work taught me to value systems that are
+clear, measurable and usable by the next person responsible for them.
+
+That is why this portfolio is built around production habits rather than only
+model scores. I am seeking my first formal ML/MLOps role, but I am not new to
+ownership, trade-offs, documentation or operating under pressure.
+
+</div>
+<figure class="portfolio-profile-frame portfolio-profile-frame--compact">
+<img src="../media/profile/duque-ortega-mutis.webp" alt="Duque Ortega Mutis in a professional portrait">
+</figure>
+</div>
+
+</div>
+<div class="portfolio-callout" markdown="1">
+<span class="portfolio-eyebrow">How to read my seniority</span>
+
+First formal ML/MLOps role — experienced in ownership, pressure,
+cost-awareness and making systems easier for other people to operate.
+</div>
+
+## The Route
+
+Fourteen years of context, two years of code.
+
+<div class="portfolio-split" markdown="1">
+<div markdown="1">
+
+<ol class="pf-timeline">
+<li>
+<span class="pf-tl-dot pf-tl-dot--green"></span>
+<span class="pf-tl-year">2026</span>
+<div>
+<h3>Template, governance, certification</h3>
+<p>TripleTen DS certificate. Open-source production template with governed
+AI-assisted development. Preparing GCP Associate Cloud Engineer and
+AWS ML Engineer Associate.</p>
+</div>
+</li>
+<li>
+<span class="pf-tl-dot pf-tl-dot--cyan"></span>
+<span class="pf-tl-year">2025</span>
+<div>
+<h3>Three services, three incidents</h3>
+<p>BankChurn, NLPInsight and ChicagoTaxi built, tested (395+) and deployed
+to GKE + EKS. The serving failure, the SHAP zeros and the impossible HPA
+scale-down — measured, root-caused, documented.</p>
+</div>
+</li>
+<li>
+<span class="pf-tl-dot"></span>
+<span class="pf-tl-year">2024</span>
+<div>
+<h3>The deliberate pivot</h3>
+<p>Full-time retraining into data science and machine learning —
+TripleTen Data Science program.</p>
+</div>
+</li>
+<li>
+<span class="pf-tl-dot pf-tl-dot--amber"></span>
+<span class="pf-tl-year">2010</span>
+<div>
+<h3>Operations leadership</h3>
+<p>Fourteen years coordinating teams of 5–10 (peak 20), budgets up to
+$20K USD, vendors, customer pressure and process failures. The origin of
+the cost discipline and the documentation habit.</p>
+</div>
+</li>
+</ol>
+
+</div>
+<div markdown="1">
+
+### Operations Experience In Numbers
+
+<div class="portfolio-stat-strip" markdown="1">
+<div class="portfolio-stat">
+<small>People leadership</small>
+<strong>20 people</strong>
+<span>Teams coordinated under real operating pressure.</span>
+</div>
+<div class="portfolio-stat">
+<small>Budget ownership</small>
+<strong>$20K USD</strong>
+<span>Operating budgets where cost discipline mattered.</span>
+</div>
+<div class="portfolio-stat">
+<small>Technical coordination</small>
+<strong>8 developers</strong>
+<span>Freelance developers directed across delivery work.</span>
+</div>
+<div class="portfolio-stat">
+<small>Delivery record</small>
+<strong>15+ projects</strong>
+<span>Web projects delivered with about 90% on-time completion.</span>
+</div>
+</div>
+
+</div>
+</div>
+
+## What Operations Taught Me About Engineering
+
+<div class="portfolio-split" markdown="1">
+<div markdown="1">
+
+Systems fail at the handoffs, not in the happy path. A budget is a design
+constraint, not an afterthought. Documentation is what makes a system usable
+by the next person responsible for it. And when something breaks, you measure
+before you guess — because under real pressure, guessing is the expensive
+option.
+
+I like practical systems, clear ownership and honest measurement. If a model
+metric looks too good, I want to check for leakage. If an API fails under
+load, I want the root cause, not a workaround. If a cloud setup costs more
+than the value it provides, I want the trade-off written down.
+
+</div>
+<div class="portfolio-callout" markdown="1">
+<strong>Simple working principle</strong>
+
+Build the smallest system that proves the operating idea, then make the
+evidence clear enough that another engineer can review it.
+</div>
+</div>
+
+## The Toolbox
+
+Every tool below was used in at least one of the three production services —
+not listed from a tutorial, but from working code with tests, incidents and ADRs.
+
+<div class="pf-toolbox" markdown="1">
+
+<div class="pf-toolbox-card pf-toolbox-card--ml">
+<div class="pf-toolbox-head">
+<small>01 · ml engineering</small>
+<strong>8 capabilities</strong>
+</div>
+<p>Model training, evaluation and explainability — including original-space SHAP and promotion gates.</p>
+<div class="pf-toolbox-chips">
+<span class="pf-chip">Python 3.11+</span>
+<span class="pf-chip">scikit-learn</span>
+<span class="pf-chip">XGBoost</span>
+<span class="pf-chip">LightGBM</span>
+<span class="pf-chip">SHAP explainability</span>
+<span class="pf-chip">Optuna tuning</span>
+<span class="pf-chip">Pandera validation</span>
+<span class="pf-chip">Disparate impact gating</span>
+</div>
+</div>
+
+<div class="pf-toolbox-card pf-toolbox-card--ops">
+<div class="pf-toolbox-head">
+<small>02 · mlops · serving</small>
+<strong>9 capabilities</strong>
+</div>
+<p>Async inference, single-worker serving, metrics-driven scaling and CI/CD gates for promotion.</p>
+<div class="pf-toolbox-chips">
+<span class="pf-chip">FastAPI</span>
+<span class="pf-chip">asyncio + ThreadPoolExecutor</span>
+<span class="pf-chip">Docker</span>
+<span class="pf-chip">Kubernetes · HPA</span>
+<span class="pf-chip">MLflow</span>
+<span class="pf-chip">GitHub Actions CI/CD</span>
+<span class="pf-chip">Prometheus</span>
+<span class="pf-chip">Grafana</span>
+<span class="pf-chip">DVC</span>
+</div>
+</div>
+
+<div class="pf-toolbox-card pf-toolbox-card--cloud">
+<div class="pf-toolbox-head">
+<small>03 · cloud · infrastructure</small>
+<strong>2 clouds</strong>
+</div>
+<p>GKE and EKS paths built in the same monorepo, with delegated credentials only — Workload Identity and IRSA.</p>
+<div class="pf-toolbox-chips">
+<span class="pf-chip pf-chip--cloud">GCP — GKE</span>
+<span class="pf-chip pf-chip--cloud">Workload Identity</span>
+<span class="pf-chip pf-chip--cloud">AWS — EKS</span>
+<span class="pf-chip pf-chip--cloud">IRSA</span>
+<span class="pf-chip">Terraform</span>
+<span class="pf-chip">Kustomize overlays</span>
+<span class="pf-chip">Cosign</span>
+<span class="pf-chip">SBOM</span>
+</div>
+</div>
+
+<div class="pf-toolbox-card pf-toolbox-card--data">
+<div class="pf-toolbox-head">
+<small>04 · data</small>
+<strong>6 capabilities</strong>
+</div>
+<p>Data workflows built for honest evaluation: temporal validation, leakage gates and drift signals.</p>
+<div class="pf-toolbox-chips">
+<span class="pf-chip">PySpark</span>
+<span class="pf-chip">Pandas</span>
+<span class="pf-chip">Temporal cross-validation</span>
+<span class="pf-chip">PSI drift</span>
+<span class="pf-chip">Evidently</span>
+<span class="pf-chip">Leakage gates</span>
+</div>
+</div>
+
+</div>
+
+## Education And Certifications
+
+<div class="portfolio-card-grid portfolio-card-grid--compact" markdown="1">
+<div class="portfolio-card" markdown="1">
+<small>Formal ML training</small>
+<h3>Data Science Professional Program — TripleTen</h3>
+<p>Completed in 2026. The formal training layer behind the portfolio:
+applied machine learning, data workflows, evaluation and project delivery.</p>
+</div>
+
+<div class="portfolio-card" markdown="1">
+<small>In progress</small>
+<h3>GCP ACE · AWS ML Engineer Associate</h3>
+<p>Preparing both cloud certifications — one per cloud, matching the
+multi-cloud evidence already in the portfolio (GKE + EKS, Terraform,
+Workload Identity / IRSA).</p>
+</div>
+</div>
+
+## AI Transparency
+
+This portfolio was written with AI-assisted tooling for drafting and documentation.
+Every architectural decision, trade-off, and debugging conclusion is my own — the
+reasoning trail is in the ADRs and incident writeups, not in the tool that helped
+type them.
+
+## Links
+
+<div class="portfolio-actions" markdown="1">
+[:fontawesome-brands-github: ](https://github.com/DuqueOM){ .portfolio-button .portfolio-button--icon }
+[:fontawesome-brands-linkedin: ](https://linkedin.com/in/duqueom){ .portfolio-button .portfolio-button--icon }
+[:fontawesome-solid-envelope: ](contact.md){ .portfolio-button .portfolio-button--icon }
+[:fontawesome-brands-youtube: Video demo](https://youtu.be/7dFFqq2ROPw){ .portfolio-button }
+[:fontawesome-solid-file-lines: Recruiter brief](recruiter-brief.md){ .portfolio-button }
+</div>
+<br>
+</div>

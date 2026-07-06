@@ -1,0 +1,178 @@
+# Byte-compiled / optimized / DLL files
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+node_modules/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.virtualenv/
+.venv_audio/
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# MkDocs build output
+site/
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# DVC
+.dvc/tmp
+.dvc/cache
+
+# ML artifacts and models
+**/artifacts/
+**/mlruns/
+**/mlartifacts/
+
+# Model binaries — tracked via DVC / GCS, never in git
+**/*.pkl
+**/*.h5
+**/*.pth
+**/*.onnx
+**/*.joblib
+**/*.safetensors
+**/models/*.tar.gz
+**/models/config.json
+**/models/tokenizer*.json
+
+# Raw and processed data — tracked via DVC / GCS, never in git
+**/data/raw/*.csv
+**/data/processed/*.csv
+**/data/processed/*.parquet
+
+# Processed data at repo root (ETL pipeline output)
+/data/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Logs
+*.log
+logs/
+**/*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+
+# Temporal files
+*.tmp
+*.temp
+check_results/
+backup_*/
+audit-reports/
+
+# Node.js (not used in this project)
+package.json
+package-lock.json
+node_modules/
+
+# Legacy/orphaned notebooks
+**/notebooks/legacy/
+
+# Documentation temporales (resúmenes de trabajo)
+*SUMMARY*.md
+*IMPLEMENTACION*.md
+*OPTIMIZATION*.md
+*REFACTORING*.md
+*RESUMEN*.md
+*VERIFICATION*.md
+*IMPROVEMENTS*.md
+reports/
+fairness_metrics.json
+metrics.json
+
+# Large media files (videos hosted on YouTube)
+docs/media/videos/
+
+# Private deployment guides (not for public repo)
+docs/GCP_DEPLOYMENT_EVIDENCE.md
+docs/.GCP_DEPLOYMENT_EVIDENCE_internal.md
+docs/GCP_PRODUCTION_GUIDE.md
+docs/AWS_PRODUCTION_GUIDE.md
+docs/.AWS_RESULTS_ANALYSIS_internal.md
+docs/CI_CD_FIXES.md
+
+# Generated audio for guia_mlops docs
+docs/guia_mlops/audio/
+
+# Debug artifacts for guia_mlops PDF generator
+docs/guia_mlops/pdf/_DEBUG_*
+docs/guia_mlops/pdf/_test_links.pdf
+docs/guia_mlops/pdf/_*.css
+requirements.txt
+
+# Personal guides (not for public repo)
+docs/VIDEO_SCRIPT*.md
+
+# Terraform secrets and state files
+infra/terraform/gcp/terraform.tfvars
+infra/terraform/aws/terraform.tfvars
+infra/terraform/gcp/.terraform/
+infra/terraform/aws/.terraform/
+infra/terraform/gcp/tfplan
+infra/terraform/aws/tfplan
+infra/terraform-outputs.json
+*.tfstate
+*.tfstate.backup
+docs/VIDEO_SCRIPT_v2.md
+
+# IDE agent configs
+.claude/
+
+# Asciinema recordings (intermediate files, GIFs are the final output)
+*.cast
