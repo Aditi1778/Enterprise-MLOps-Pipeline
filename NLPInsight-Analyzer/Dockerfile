@@ -1,7 +1,7 @@
 # Multi-stage Dockerfile for NLPInsight Analyzer
 # Optimized for transformer model inference (CPU)
 # Stage 1: Builder
-FROM python:3.11-slim-bookworm AS builder
+FROM python:3.13-slim-bookworm AS builder
 
 LABEL maintainer="Aditi Goyal <goyaladiti1708@gmail.com>"
 LABEL project="NLPInsight-Analyzer"
